@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SnapRizz v3.0.5 - Official Site</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <style>
+    :root {
+      --bg-main: #050505;
+      --card-bg: #111111;
+      --card-bg-alt: #151515;
+      --accent: #00ff85;
+      --text-main: #ffffff;
+      --text-muted: #a7a7a7;
+      --border-subtle: #262626;
+      --danger: #ff4c4c;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Light mode overrides */
+    body.light {
+      --bg-main: #f4f4f4;
+      --card-bg: #ffffff;
+      --card-bg-alt: #f6f6f6;
+      --text-main: #111111;
+      --text-muted: #555555;
+      --border-subtle: #dadada;
+      --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+      background: radial-gradient(circle at top, #202020 0, var(--bg-main) 55%, #000000 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 18px 10px 28px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      background: radial-gradient(circle at top, #1a1a1a 0, var(--bg-main) 55%);
+      border-radius: 32px;
+      box-shadow: var(--shadow-soft);
+      padding: 14px 12px 22px;
+      overflow: hidden;
+      position: relative;
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    body.light .app-shell {
+      background: radial-gradient(circle at top, #ffffff 0, #f4f4f4 55%);
+    }
+
+    /* top nav */
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: #151515;
+      border: 1px solid #2b2b2b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: #f5f5f5;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    body.light .icon-circle {
+      background: #ffffff;
+      border-color: #d0d0d0;
+      color: #222222;
+    }
+
+    .nav-title {
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 16px;
+    }
+
+    /* hero image */
+    .hero-wrap {
+      border-radius: 26px;
+      overflow: hidden;
+      margin: 6px 2px 14px;
+      border: 1px solid #2a2a2a;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.9);
+    }
+
+    body.light .hero-wrap {
+      border-color: #d5d5d5;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+    }
+
+    .hero-img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* username card */
+    .username-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 12px 14px 14px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.7);
+      margin-bottom: 14px;
+      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    body.light .username-card {
+      box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+    }
+
+    .username-row {
+      display: flex;
+      align-items: center;
+      background: #050505;
+      border-radius: var(--radius-pill);
+      padding: 4px;
+      gap: 6px;
+      border: 1px solid #2b2b2b;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    body.light .username-row {
+      background: #f5f5f5;
+      border-color: #d0d0d0;
+    }
+
+    .username-main {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .username-simple-input {
+      flex: 1;
+      padding: 12px 16px;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-main);
+      font-size: 15px;
+      min-width: 0;
+    }
+
+    .username-simple-input::placeholder {
+      color: #7a7a7a;
+    }
+
+    /* green circular check like screenshot */
+    .username-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .username-check.active {
+      display: flex;
+    }
+
+    .btn-connect {
+      border-radius: var(--radius-pill);
+      border: none;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #111;
+      background: var(--accent);
+      box-shadow: 0 8px 20px rgba(0, 255, 133, 0.32);
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.1s ease, opacity 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn-connect.disabled {
+      opacity: 0.35;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    .btn-connect:active:not(.disabled) {
+      transform: translateY(1px);
+    }
+
+    .error-text {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--danger);
+      display: none;
+    }
+
+    .error-text.visible {
+      display: block;
+    }
+
+    /* feature list */
+    .feature-list {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .feature-card {
+      background: var(--card-bg-alt);
+      border-radius: var(--radius-lg);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #1f1f1f;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: 0.12s ease;
+    }
+
+    body.light .feature-card {
+      border-color: #d4d4d4;
+    }
+
+    .feature-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .feature-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #111;
+      flex-shrink: 0;
+    }
+
+    .feature-icon.red { background: #ffb3a7; }
+    .feature-icon.purple { background: #d4b5ff; }
+    .feature-icon.green { background: #aef5c3; }
+    .feature-icon.orange { background: #ffd4a3; }
+    .feature-icon.blue { background: #b5dcff; }
+
+    .feature-text-main {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .feature-text-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .chevron {
+      font-size: 18px;
+      color: #5d5d5d;
+    }
+
+    /* locked state (visible but not clickable) */
+    .app-shell:not(.connected) .feature-card {
+      pointer-events: none;
+      cursor: default;
+    }
+
+    .footer-note {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 10px;
+      color: #5f5f5f;
+    }
+
+    .footer-note span {
+      color: var(--accent);
+    }
+
+    /* loading overlay */
+    .loading-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 20;
+    }
+
+    .loading-overlay.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .loading-overlay img {
+      width: 120px;
+      height: auto;
+      border-radius: 16px;
+    }
+
+    .loading-text {
+      font-size: 13px;
+      color: #eaeaea;
+    }
+
+    .loading-sub {
+      font-size: 11px;
+      color: #8d8d8d;
+    }
+
+    /* captcha overlay */
+    .captcha-overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 30;
+    }
+
+    .captcha-overlay.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .captcha-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url("service-chat-history.png");
+      background-size: cover;
+      background-position: center;
+      filter: blur(10px);
+      transform: scale(1.05);
+    }
+
+    .captcha-dim {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+    }
+
+    .captcha-card {
+      position: relative;
+      max-width: 420px;
+      width: 90%;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 20px 18px 18px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.6);
+      color: #111;
+      z-index: 1;
+    }
+
+    .captcha-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      text-align: center;
+    }
+
+    .captcha-subtitle {
+      font-size: 13px;
+      color: #555;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .captcha-widget-shell {
+      display: flex;
+      justify-content: center;
+    }
+
+    /* side menu */
+    .side-menu-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 25;
+    }
+
+    .side-menu-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .side-menu {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 260px;
+      background: #111111;
+      border-right: 1px solid #303030;
+      padding: 20px 18px;
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .side-menu-overlay.open .side-menu {
+      transform: translateX(0);
+    }
+
+    .side-menu-title {
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .side-menu-list {
+      list-style: none;
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .side-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: #f5f5f5;
+      cursor: pointer;
+    }
+
+    .side-menu-item span.icon {
+      width: 22px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .side-menu-footer {
+      margin-top: auto;
+      font-size: 11px;
+      color: #777;
+    }
+
+    /* shared modal styles for Privacy / Terms / FAQ */
+    .policy-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 40;
+    }
+
+    .policy-modal-overlay.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .policy-card {
+      background: #111111;
+      color: #e5e5e5;
+      max-width: 380px;
+      width: 90%;
+      max-height: 75vh;
+      border-radius: 20px;
+      border: 1px solid #333333;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.8);
+      display: flex;
+      flex-direction: column;
+      font-size: 13px;
+    }
+
+    .policy-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-bottom: 1px solid #333333;
+      position: sticky;
+      top: 0;
+      background: #111111;
+      z-index: 1;
+    }
+
+    .policy-header h2 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .policy-close-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: none;
+      background: #1d1d1d;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .policy-body {
+      padding: 10px 14px 14px;
+      overflow-y: auto;
+      max-height: calc(75vh - 46px);
+    }
+
+    .policy-body h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .policy-body h4 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+
+    .policy-body p {
+      font-size: 13px;
+      line-height: 1.5;
+      opacity: 0.9;
+    }
+
+    .policy-body ul {
+      list-style: disc;
+      padding-left: 18px;
+      margin-top: 4px;
+      margin-bottom: 4px;
+    }
+
+    .policy-body li {
+      margin-bottom: 3px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .policy-meta {
+      font-size: 11px;
+      opacity: 0.6;
+    }
+
+    .faq-card {
+      border-radius: 12px;
+      border: 1px solid #333333;
+      background: #1a1a1a;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+    }
+
+    .faq-card h4 {
+      margin-bottom: 4px;
+    }
+
+    /* Desktop-only "mobile experience" screen */
+    #desktop-warning {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #000000;
+      color: #ffffff;
+      z-index: 9999;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 24px;
+    }
+
+    #desktop-warning img {
+      width: 160px;
+      height: auto;
+      margin-bottom: 24px;
+    }
+
+    #desktop-warning h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    #desktop-warning h2 {
+      font-size: 18px;
+      font-weight: 500;
+      color: #c0c0c0;
+      margin-bottom: 24px;
+    }
+
+    #desktop-warning-card {
+      background: #171717;
+      border-radius: 24px;
+      padding: 18px 28px;
+      max-width: 480px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.7);
+    }
+
+    #desktop-warning-card p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    @media (min-width: 768px) {
+      #desktop-warning { display: flex; }
+      .app-shell { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="desktop-warning">
+  <img src="https://i.imgur.com/CVWycz3.png" alt="Vadetroid avatars">
+  <h1>SNAPRIZZ</h1>
+  <h2>Mobile Only Experience</h2>
+  <div id="desktop-warning-card">
+    <p>This application is designed exclusively for mobile devices.</p>
+  </div>
+</div>
+
+<div class="app-shell" id="appShell">
+
+  <!-- Loading overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <img src="https://streakvade.com/ez1.gif" alt="Loading...">
+    <div class="loading-text">Connecting to SnapRizz…</div>
+    <div class="loading-sub">Syncing Snapchat data, please wait.</div>
+  </div>
+
+  <!-- Captcha overlay -->
+  <div class="captcha-overlay" id="captchaOverlay">
+    <div class="captcha-bg"></div>
+    <div class="captcha-dim"></div>
+
+    <div class="captcha-card">
+      <div class="captcha-title">Verify that it's you</div>
+      <div class="captcha-subtitle">Confirm that you're not a robot</div>
+
+      <div class="captcha-widget-shell">
+        <!-- HumanVerify locker target -->
+        <div data-captcha-enable="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <div class="nav-row">
+    <div class="nav-left">
+      <div class="icon-circle" id="menuBtn">&#9776;</div>
+      <div class="icon-circle" id="themeBtn">&#9788;</div>
+    </div>
+    <div class="nav-title">SnapRizz</div>
+  </div>
+
+  <!-- Banner -->
+  <div class="hero-wrap">
+    <img src="https://i.imgur.com/CVWycz3.png" class="hero-img" alt="SnapRizz">
+  </div>
+
+  <!-- Username -->
+  <div class="username-card">
+    <div class="username-row">
+      <div class="username-main">
+        <span id="usernameCheck" class="username-check">✓</span>
+        <input id="username" type="text" placeholder="Enter Username" class="username-simple-input">
+      </div>
+      <button id="connectBtn" class="btn-connect disabled" type="button">Connect</button>
+    </div>
+    <div id="errorText" class="error-text">Please enter a valid username.</div>
+  </div>
+
+  <!-- Features -->
+  <div class="feature-list" id="featureList">
+    <div class="feature-card" data-feature="Best Friend List">
+      <div class="feature-left">
+        <div class="feature-icon red">🔥</div>
+        <div>
+          <div class="feature-text-main">Best Friend List</div>
+          <div class="feature-text-sub">Reveal 8 best friends of any user.</div>
+        </div>
+      </div>
+      <div class="chevron">›</div>
+    </div>
+
+    <div class="feature-card" data-feature="My Eyes Only">
+      <div class="feature-left">
+        <div class="feature-icon purple">🔒</div>
+        <div>
+          <div class="feature-text-main">My Eyes Only</div>
+          <div class="feature-text-sub">Request My Eyes Only memories.</div>
+        </div>
+      </div>
+      <div class="chevron">›</div>
+    </div>
+
+    <div class="feature-card" data-feature="Snap Score">
+      <div class="feature-left">
+        <div class="feature-icon green">👀</div>
+        <div>
+          <div class="feature-text-main">Snap Score</div>
+          <div class="feature-text-sub">See who viewed your score.</div>
+        </div>
+      </div>
+      <div class="chevron">›</div>
+    </div>
+
+    <div class="feature-card" data-feature="Chat History">
+      <div class="feature-left">
+        <div class="feature-icon orange">💬</div>
+        <div>
+          <div class="feature-text-main">Chat History</div>
+          <div class="feature-text-sub">Request chat & talk history.</div>
+        </div>
+      </div>
+      <div class="chevron">›</div>
+    </div>
+
+    <div class="feature-card" data-feature="Recap 2025">
+      <div class="feature-left">
+        <div class="feature-icon blue">📊</div>
+        <div>
+          <div class="feature-text-main">Recap/Wrapped 2025</div>
+          <div class="feature-text-sub">View yearly recap of any user.</div>
+        </div>
+      </div>
+      <div class="chevron">›</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer-note">
+    Powered by <span>SnapRizz</span>.
+  </div>
+
+</div>
+
+<!-- Side menu overlay -->
+<div class="side-menu-overlay" id="sideMenuOverlay">
+  <div class="side-menu" id="sideMenu">
+    <div class="side-menu-title">SnapRizz</div>
+    <ul class="side-menu-list">
+      <li class="side-menu-item" data-section="home">
+        <span class="icon">🏠</span> <span>Home</span>
+      </li>
+      <li class="side-menu-item" data-section="privacy">
+        <span class="icon">🛡️</span> <span>Privacy Policy</span>
+      </li>
+      <li class="side-menu-item" data-section="terms">
+        <span class="icon">📄</span> <span>Terms of Service</span>
+      </li>
+      <li class="side-menu-item" data-section="faq">
+        <span class="icon">❓</span> <span>FAQs</span>
+      </li>
+    </ul>
+    <div class="side-menu-footer">
+      © 2025 SnapRizz. All rights reserved.
+    </div>
+  </div>
+</div>
+
+<!-- Privacy Policy modal -->
+<div class="policy-modal-overlay" id="policyModal">
+  <div class="policy-card">
+    <div class="policy-header">
+      <h2>Privacy Policy</h2>
+      <button class="policy-close-btn" id="policyCloseBtn">×</button>
+    </div>
+    <div class="policy-body">
+      <h3>Privacy Policy</h3>
+      <p class="policy-meta">Last Updated: November 19, 2025</p>
+
+      <h4>1. Introduction</h4>
+      <p>
+        SnapRizz is a demo project created solely for entertainment, educational,
+        and coding-practice purposes.
+      </p>
+
+      <h4>2. No Personal Data Collection</h4>
+      <p>
+        SnapRizz does not collect, store, or process any personal information from users.
+      </p>
+      <ul>
+        <li>No name, email address, or phone number</li>
+        <li>No account creation</li>
+        <li>No location tracking</li>
+        <li>No analytics</li>
+        <li>No advertising profiles</li>
+      </ul>
+
+      <h4>3. No Cookies or Tracking</h4>
+      <p>
+        SnapRizz does not use cookies, web beacons, tracking pixels, local storage,
+        or any other technologies that monitor user activity.
+      </p>
+
+      <h4>4. Demo Purpose Only</h4>
+      <p>
+        This Site is strictly for demonstration, learning, and entertainment purposes.
+      </p>
+
+      <h4>5. Third-Party Services</h4>
+      <p>
+        SnapRizz does not integrate with any external services.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Terms of Service modal -->
+<div class="policy-modal-overlay" id="termsModal">
+  <div class="policy-card">
+    <div class="policy-header">
+      <h2>Terms of Service</h2>
+      <button class="policy-close-btn" id="termsCloseBtn">×</button>
+    </div>
+    <div class="policy-body">
+      <h3>Terms of Service</h3>
+      <p class="policy-meta">Last Updated: November 19, 2025</p>
+
+      <h4>1. Acceptance of Terms</h4>
+      <p>
+        By accessing or using SnapRizz, you agree to these Terms of Service.
+      </p>
+
+      <h4>2. Purpose of the Site</h4>
+      <p>
+        SnapRizz is a coding practice project. All features are fictional and exist only
+        for demonstration.
+      </p>
+
+      <h4>3. Use Restrictions</h4>
+      <p>
+        You agree not to use the Site for illegal activities, attempt to hack or exploit
+        the code.
+      </p>
+
+      <h4>4. No Warranties</h4>
+      <p>
+        SnapRizz is provided AS IS and AS AVAILABLE.
+      </p>
+
+      <h4>5. Limitation of Liability</h4>
+      <p>
+        SnapRizz and its creators will not be liable for any damages, losses, errors,
+        or misuse of the Site.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ modal -->
+<div class="policy-modal-overlay" id="faqModal">
+  <div class="policy-card">
+    <div class="policy-header">
+      <h2>FAQs</h2>
+      <button class="policy-close-btn" id="faqCloseBtn">×</button>
+    </div>
+    <div class="policy-body">
+      <div class="faq-card">
+        <h4>1. What is SnapRizz?</h4>
+        <p>A platform that offers enhanced streak-style visuals, profile effects, and interactive features to make your experience more engaging.</p>
+      </div>
+
+      <div class="faq-card">
+        <h4>2. Do I need an account?</h4>
+        <p>No. All features are accessible instantly without creating an account.</p>
+      </div>
+
+      <div class="faq-card">
+        <h4>3. Does SnapRizz collect data?</h4>
+        <p>No. We do not collect personal information, store data, or use cookies.</p>
+      </div>
+
+      <div class="faq-card">
+        <h4>4. Is SnapRizz free?</h4>
+        <p>Yes, all current features are free to use.</p>
+      </div>
+
+      <div class="faq-card">
+        <h4>5. Will my streaks or settings save?</h4>
+        <p>Not permanently. Since we do not store user data, certain elements may reset depending on your browser settings.</p>
+      </div>
+
+      <div class="faq-card">
+        <h4>6. Is it safe to use?</h4>
+        <p>Yes. It runs in your browser, requires no downloads, and keeps your usage fully private.</p>
+      </div>
+
+      <div class="faq-card">
+        <h4>7. Can I use it on mobile?</h4>
+        <p>Yes. SnapRizz works on most modern mobile and desktop browsers.</p>
+      </div>
+
+      <div class="faq-card">
+        <h4>8. Will you add new features?</h4>
+        <p>Yes. Updates and improvements may be released over time.</p>
+      </div>
+
+      <div class="faq-card">
+        <h4>9. Who can I contact for support?</h4>
+        <p>Use the contact option provided on the site or the platform where you found SnapRizz.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const LOCKER_JS_URL  = "https://humanverify.org/cp/js/pj7j4";
+
+  const usernameInput  = document.getElementById("username");
+  const connectBtn     = document.getElementById("connectBtn");
+  const appShell       = document.getElementById("appShell");
+  const errorText      = document.getElementById("errorText");
+  const loadingOverlay = document.getElementById("loadingOverlay");
+  const loadingTextEl  = document.querySelector(".loading-text");
+  const loadingSubEl   = document.querySelector(".loading-sub");
+  const captchaOverlay = document.getElementById("captchaOverlay");
+
+  const usernameCheck  = document.getElementById("usernameCheck");
+
+  const menuBtn        = document.getElementById("menuBtn");
+  const themeBtn       = document.getElementById("themeBtn");
+  const sideMenuOverlay= document.getElementById("sideMenuOverlay");
+  const menuItems      = document.querySelectorAll(".side-menu-item");
+
+  const policyModal    = document.getElementById("policyModal");
+  const policyCloseBtn = document.getElementById("policyCloseBtn");
+  const termsModal     = document.getElementById("termsModal");
+  const termsCloseBtn  = document.getElementById("termsCloseBtn");
+  const faqModal       = document.getElementById("faqModal");
+  const faqCloseBtn    = document.getElementById("faqCloseBtn");
+
+  let currentUsername  = "";
+  let isConnecting     = false;
+  let lockerLoaded     = false;
+  let lightMode        = false;
+
+  function updateConnectState() {
+    const val = usernameInput.value.trim();
+    if (val.length > 0 && !isConnecting && !connectBtn.disabled) {
+      connectBtn.classList.remove("disabled");
+    } else {
+      connectBtn.classList.add("disabled");
+    }
+  }
+
+  usernameInput.addEventListener("input", () => {
+    if (connectBtn.disabled) return;
+    errorText.classList.remove("visible");
+    updateConnectState();
+  });
+
+  // Connect flow
+  connectBtn.addEventListener("click", () => {
+    if (connectBtn.classList.contains("disabled") || isConnecting || connectBtn.disabled) return;
+
+    const val = usernameInput.value.trim();
+    if (!val || val.length < 2) {
+      errorText.textContent = "Please enter a valid username.";
+      errorText.classList.add("visible");
+      return;
+    }
+
+    currentUsername = val;
+    errorText.classList.remove("visible");
+
+    isConnecting = true;
+    loadingTextEl.textContent = "Connecting to SnapRizz…";
+    loadingSubEl.textContent  = "Syncing Snapchat data, please wait.";
+    updateConnectState();
+    loadingOverlay.classList.add("visible");
+
+    setTimeout(() => {
+      isConnecting = false;
+      appShell.classList.add("connected");
+      loadingOverlay.classList.remove("visible");
+
+      connectBtn.textContent = "Connected";
+      connectBtn.classList.add("disabled");
+      connectBtn.disabled = true;
+      usernameInput.readOnly = true;
+
+      // show green circular check
+      usernameCheck.classList.add("active");
+    }, 2000);
+  });
+
+  function loadLockerScriptOnce() {
+    if (lockerLoaded) return;
+    lockerLoaded = true;
+
+    const s = document.createElement("script");
+    s.type = "text/javascript";
+    s.src  = LOCKER_JS_URL;
+    document.body.appendChild(s);
+  }
+
+  function showCaptchaOverlay() {
+    captchaOverlay.classList.add("visible");
+    loadLockerScriptOnce();
+  }
+
+  // Feature click -> loading -> captcha
+  document.getElementById("featureList").addEventListener("click", (e) => {
+    const card = e.target.closest(".feature-card");
+    if (!card) return;
+
+    if (!currentUsername) {
+      errorText.textContent = "Connect a username first.";
+      errorText.classList.add("visible");
+      return;
+    }
+
+    loadingTextEl.textContent = "Preparing verification…";
+    loadingSubEl.textContent  = "Loading captcha module...";
+    loadingOverlay.classList.add("visible");
+
+    setTimeout(() => {
+      loadingOverlay.classList.remove("visible");
+      showCaptchaOverlay();
+    }, 1500);
+  });
+
+  // Side menu toggle
+  menuBtn.addEventListener("click", () => {
+    sideMenuOverlay.classList.add("open");
+  });
+
+  sideMenuOverlay.addEventListener("click", (e) => {
+    if (e.target === sideMenuOverlay) {
+      sideMenuOverlay.classList.remove("open");
+    }
+  });
+
+  // Side menu item actions
+  menuItems.forEach(item => {
+    item.addEventListener("click", () => {
+      const section = item.dataset.section;
+
+      if (section === "privacy") {
+        policyModal.classList.add("visible");
+      } else if (section === "terms") {
+        termsModal.classList.add("visible");
+      } else if (section === "faq") {
+        faqModal.classList.add("visible");
+      }
+      // home just closes the menu
+
+      sideMenuOverlay.classList.remove("open");
+    });
+  });
+
+  // Helper to wire modal close behavior
+  function hookModalClose(modalEl, closeBtn) {
+    closeBtn.addEventListener("click", () => {
+      modalEl.classList.remove("visible");
+    });
+    modalEl.addEventListener("click", (e) => {
+      if (e.target === modalEl) {
+        modalEl.classList.remove("visible");
+      }
+    });
+  }
+
+  hookModalClose(policyModal, policyCloseBtn);
+  hookModalClose(termsModal, termsCloseBtn);
+  hookModalClose(faqModal, faqCloseBtn);
+
+  // Theme toggle
+  themeBtn.addEventListener("click", () => {
+    lightMode = !lightMode;
+    document.body.classList.toggle("light", lightMode);
+    themeBtn.innerHTML = lightMode ? "☾" : "&#9788;";
+  });
+
+  updateConnectState();
+})();
+</script>
+
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HZ14HCT18B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HZ14HCT18B');
+</script>
+
+</body>
+</html>
